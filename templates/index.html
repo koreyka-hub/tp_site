@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+</head>
+<body>
+    <h1>{{ title }}</h1>
+    <a href="/about-me">Обо мне</a>
+    <ul>
+        {% if is_goods %}
+            {% for good in goods %}
+                <li>{{ good }}</li>
+            {% endfor %}
+        {% else %}
+            <li>Товаров нет</li>
+        {% endif %}
+    </ul>
+    <form action="/form">
+        <label for="name">Имя</label>
+        <input type="text" name="name">
+        <input type="submit" value="Отправить">
+    </form>
+
+    <form action="">
+        <label for="number1">первое число</label>
+        <input type="text" name="number1">
+        <label for="number2">второе число</label>
+        <input type="text" name="number2">
+        <input type="submit" value="Посчитать">
+    </form>
+
+    <form action="/piska">
+        <label for="age">Напишите возраст</label>
+        <input type="text" name="age">
+        <input type="submit" value="Отправить">
+    </form>
+
+    {% for user in users %}
+        <h1>{{user.username}}</h1>
+        <h1>{{user.password}}</h1>
+    {% endfor %}
+
+    {% if result %}
+        <h1>{{ result }}</h1>
+    {% endif %}
+</body>
+</html>
