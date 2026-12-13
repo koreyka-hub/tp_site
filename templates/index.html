@@ -1,49 +1,94 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ title }}</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Human Evolution — Ancient World</title>
+  <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-    <h1>{{ title }}</h1>
-    <a href="/about-me">Обо мне</a>
-    <ul>
-        {% if is_goods %}
-            {% for good in goods %}
-                <li>{{ good }}</li>
-            {% endfor %}
-        {% else %}
-            <li>Товаров нет</li>
-        {% endif %}
-    </ul>
-    <form action="/form">
-        <label for="name">Имя</label>
-        <input type="text" name="name">
-        <input type="submit" value="Отправить">
-    </form>
+  <main class="page-shell">
+    <nav class="top-nav" aria-label="Main navigation">
+      <a class="active" href="/">Evolution</a>
+      <a href="/weapons">Weapons</a>
+      <a href="/infrastructure">Infrastructure</a>
+    </nav>
 
-    <form action="">
-        <label for="number1">первое число</label>
-        <input type="text" name="number1">
-        <label for="number2">второе число</label>
-        <input type="text" name="number2">
-        <input type="submit" value="Посчитать">
-    </form>
+    <header class="hero">
+      <p class="eyebrow">Ancient World · Chapter One</p>
+      <h1>Human Evolution</h1>
+      <p class="subtitle">How early people adapted, learned, and gradually shaped the world around them.</p>
+    </header>
 
-    <form action="/piska">
-        <label for="age">Напишите возраст</label>
-        <input type="text" name="age">
-        <input type="submit" value="Отправить">
-    </form>
+    <section class="records-panel" aria-label="Database records">
+      <div>
+        <p class="eyebrow">Database</p>
+        <h2>Reader records</h2>
+      </div>
+      <form class="record-form" action="/users" method="post">
+        <label>Name <input type="text" name="username" required></label>
+        <label>Password <input type="password" name="password" required></label>
+        <label>Status
+          <select name="status">
+            <option value="user">User</option>
+            <option value="admin">Admin</option>
+          </select>
+        </label>
+        <button type="submit">Save record</button>
+      </form>
 
-    {% for user in users %}
-        <h1>{{user.username}}</h1>
-        <h1>{{user.password}}</h1>
-    {% endfor %}
+      {% if users %}
+      <div class="record-list">
+        {% for user in users %}
+        <div class="record-item">
+          <form class="record-row" action="/users/{{ user.id }}/update" method="post">
+            <span class="record-id">#{{ user.id }}</span>
+            <input type="text" name="username" value="{{ user.username }}" aria-label="Name">
+            <input type="text" name="password" value="{{ user.password }}" aria-label="Password">
+            <select name="status" aria-label="Status">
+              <option value="user" {% if user.status == 'user' %}selected{% endif %}>User</option>
+              <option value="admin" {% if user.status == 'admin' %}selected{% endif %}>Admin</option>
+            </select>
+            <button type="submit">Update</button>
+          </form>
+          <form action="/users/{{ user.id }}/delete" method="post" class="delete-form">
+            <button type="submit">Delete</button>
+          </form>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="empty-state">No saved records yet.</p>
+      {% endif %}
+    </section>
 
-    {% if result %}
-        <h1>{{ result }}</h1>
-    {% endif %}
+    <section class="timeline" aria-label="Stages of human evolution">
+      <article class="card">
+        <span class="number">01</span>
+        <h2>Walking Upright</h2>
+        <p>Early hominins evolved bipedal movement millions of years ago. Walking on two legs freed the hands for carrying food, infants, and simple tools.</p>
+      </article>
+      <article class="card">
+        <span class="number">02</span>
+        <h2>Stone Tools</h2>
+        <p>Homo habilis and later species created sharper stone implements for cutting meat, breaking bones, and processing plants.</p>
+      </article>
+      <article class="card">
+        <span class="number">03</span>
+        <h2>Control of Fire</h2>
+        <p>Fire provided warmth, protection, and cooked food. It encouraged social gatherings and may have supported bigger brains.</p>
+      </article>
+      <article class="card">
+        <span class="number">04</span>
+        <h2>Modern Humans</h2>
+        <p>Homo sapiens developed complex language, art, trade, and culture, allowing communities to survive across many environments.</p>
+      </article>
+    </section>
+
+    <footer class="page-footer">
+      <span>Origins of Humanity</span>
+      <a class="next-button" href="/weapons">Next: Weapons <b>→</b></a>
+    </footer>
+  </main>
 </body>
 </html>
