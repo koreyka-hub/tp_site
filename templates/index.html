@@ -62,6 +62,21 @@
       {% endif %}
     </section>
 
+    <section class="actions-panel" aria-label="Интерактивные кнопки">
+      <div class="action-item">
+        <button class="action-button" id="kek-button" type="button">Кек</button>
+        <p class="action-result" id="kek-result" aria-live="polite"></p>
+      </div>
+      <div class="action-item">
+        <button class="action-button" id="cheburek-button" type="button">Чебурек</button>
+        <p class="action-result" id="cheburek-result" aria-live="polite"></p>
+      </div>
+      <div class="action-item">
+        <button class="action-button" id="lol-button" type="button">Лол</button>
+        <p class="action-result" id="lol-result" aria-live="polite"></p>
+      </div>
+    </section>
+
     <section class="timeline" aria-label="Stages of human evolution">
       <article class="card">
         <span class="number">01</span>
@@ -90,5 +105,8 @@
       <a class="next-button" href="/weapons">Next: Weapons <b>→</b></a>
     </footer>
   </main>
+  <script src="/static/kek.js" defer></script>
+  <script src="/static/cheburek.js" defer></script>
+  <script src="/static/lol.js" defer></script>
 </body>
 </html>

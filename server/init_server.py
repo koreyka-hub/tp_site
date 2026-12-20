@@ -1,3 +1,4 @@
+import random
 from pathlib import Path
 
 from fastapi import FastAPI, Form, Request
@@ -10,6 +11,7 @@ from db.users_crud import (
     create_user,
     delete_user,
     get_all_users,
+    get_user_by_username,
     update_user,
 )
 from server.deps import SessionDep
@@ -38,6 +40,38 @@ def init_server() -> FastAPI:
             name="index.html",
             context={"active_page": "evolution", "users": users},
         )
+
+    @app.get("/api/kek")
+    async def get_random_phrase():
+        phrases = [
+            "Кек",
+            "Сегодня отличный день",
+            "Какабака",
+        ]
+        return {"phrase": random.choice(phrases)}
+
+    @app.post("/api/cheburek")
+    async def create_cheburek(session: SessionDep):
+        while True:
+            number = random.randint(100_000, 999_999)
+            username = f"чебурек{number}"
+            if await get_user_by_username(session, username) is None:
+                break
+
+        await create_user(session, {
+            "username": username,
+            "password": "",
+            "status": "user",
+        })
+        return {"name": username}
+
+    @app.get("/api/lol")
+    async def get_names():
+        return [
+            {"name": "Артем"},
+            {"name": "Кирилл"},
+            {"name": "Аристотель"},
+        ]
 
     @app.post("/users")
     async def add_user(

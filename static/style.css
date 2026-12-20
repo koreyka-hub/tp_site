@@ -233,6 +233,42 @@ h1 {
 .delete-form button { background: #766b5d; }
 .empty-state { color: #62594d; }
 
+.actions-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin: 0 0 36px;
+  padding: 18px 24px;
+  border: 1px solid rgba(70, 52, 31, 0.16);
+  background: rgba(244, 237, 223, 0.55);
+}
+
+.action-item { min-width: 0; }
+
+.action-button {
+  min-height: 39px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--clay);
+  color: white;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.action-button:hover { background: #873b21; }
+
+.action-button:disabled { cursor: wait; opacity: 0.65; }
+
+.action-result {
+  min-height: 1.5em;
+  margin: 10px 0 0;
+  color: #62594d;
+  line-height: 1.5;
+}
+
 @media (max-width: 800px) {
   .page-shell { width: calc(100% - 20px); padding: 18px 20px; }
   .top-nav { gap: 18px; }

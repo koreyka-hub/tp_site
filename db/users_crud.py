@@ -15,6 +15,13 @@ async def get_user_by_id(session: AsyncSession, user_id: int):
     cursor = await session.execute(stmt)
     return cursor.scalars().first()
 
+
+async def get_user_by_username(session: AsyncSession, username: str):
+    stmt = select(User).where(User.username == username)
+    cursor = await session.execute(stmt)
+    return cursor.scalars().first()
+
+
 async def create_user(session: AsyncSession, data):
     user = User(**data)
     session.add(user) # добавляет человека в транзакцию
